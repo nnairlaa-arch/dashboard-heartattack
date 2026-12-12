@@ -13,9 +13,17 @@ from heart_utils import CAT_COLS, CODES, FEATURES, LABELS, NUM_COLS, TARGET  # n
 
 BASE = Path(__file__).parent
 STATUS = {0: "No disease", 1: "Heart disease"}
-COLOR = {"No disease": "#2a78d6", "Heart disease": "#eb6834"}
+PINK, TEAL, ROSE_DARK = "#e0457b", "#2bb5a0", "#c2185b"
+COLOR = {"No disease": TEAL, "Heart disease": PINK}
+px.defaults.color_discrete_sequence = [PINK, TEAL, "#f48fb1", "#80cbc4", "#ad1457", "#4db6ac"]
 
-st.set_page_config(page_title="Dashboard Penyakit Jantung", page_icon="🫀", layout="wide")
+st.set_page_config(page_title="Dashboard Penyakit Jantung", page_icon="🩷", layout="wide")
+
+st.markdown(
+    "<style>h1, h2, h3 {color: #c2185b;} "
+    "[data-testid=\"stMetricValue\"] {color: #e0457b;} "
+    "[data-testid=\"stSidebar\"] {border-right: 2px solid #f8bbd0;}</style>",
+    unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------------ MUAT DATA
@@ -45,7 +53,7 @@ cv_df = pd.DataFrame(meta["cv"]).set_index("model")
 nested_df = pd.DataFrame(meta["nested"]).set_index("model") if meta.get("nested") else None
 thr_df = pd.DataFrame(meta["threshold"])
 
-st.sidebar.title("🫀 Dashboard Jantung")
+st.sidebar.title("🩷 Dashboard Jantung")
 page = st.sidebar.radio("Menu", ["Beranda", "Prediksi", "Eksplorasi Data", "Performa Model",
                                   "Interpretasi Model", "Ambang Keputusan"])
 st.sidebar.caption(f"Model aktif: **{best_name}**")
@@ -120,11 +128,11 @@ elif page == "Prediksi":
             fig = go.Figure(go.Indicator(
                 mode="gauge+number", value=p * 100, number={"suffix": "%"},
                 title={"text": "Probabilitas penyakit jantung"},
-                gauge={"axis": {"range": [0, 100]}, "bar": {"color": "#eb6834"},
+                gauge={"axis": {"range": [0, 100]}, "bar": {"color": PINK},
                        "threshold": {"line": {"color": "black", "width": 3}, "value": thr * 100},
-                       "steps": [{"range": [0, 40], "color": "#d9ead3"},
-                                 {"range": [40, 60], "color": "#fff2cc"},
-                                 {"range": [60, 100], "color": "#f4cccc"}]}))
+                       "steps": [{"range": [0, 40], "color": "#e0f4f1"},
+                                 {"range": [40, 60], "color": "#fff0f5"},
+                                 {"range": [60, 100], "color": "#f8bbd0"}]}))
             fig.update_layout(height=320, margin=dict(t=60, b=10))
             st.plotly_chart(fig, width="stretch")
         with k2:
@@ -168,7 +176,7 @@ elif page == "Eksplorasi Data":
             r["kategori"] = r[fc].astype(str) + " (n=" + r["size"].astype(str) + ")"
             st.plotly_chart(px.bar(r, x="persen", y="kategori", orientation="h", range_x=[0, 100],
                                    labels={"persen": "Pasien dengan penyakit jantung (%)", "kategori": ""},
-                                   color_discrete_sequence=["#eb6834"]), width="stretch")
+                                   color_discrete_sequence=[PINK]), width="stretch")
         with t3:
             corr = d[NUM_COLS + [TARGET]].corr(method="spearman").round(2)
             names = [LABELS.get(c, "Heart disease") for c in corr.columns]
@@ -235,7 +243,7 @@ elif page == "Performa Model":
         r = test_df.loc[best_name]
         cm = np.array([[r.tn, r.fp], [r.fn, r.tp]], dtype=int)
         fig2 = px.imshow(cm, text_auto=True, x=["Pred: No", "Pred: Yes"], y=["Actual: No", "Actual: Yes"],
-                         color_continuous_scale="Blues", title="Confusion matrix (ambang 0,5)", height=420)
+                         color_continuous_scale="RdPu", title="Confusion matrix (ambang 0,5)", height=420)
         fig2.update_coloraxes(showscale=False)
         c2.plotly_chart(fig2, width="stretch")
 
@@ -248,12 +256,12 @@ elif page == "Interpretasi Model":
         perm = pd.Series(meta["perm"]).rename(index=LABELS).sort_values()
         st.plotly_chart(px.bar(perm, orientation="h", title="Permutation importance (penurunan AUC data uji)",
                                labels={"value": "Penurunan ROC-AUC", "index": ""},
-                               color_discrete_sequence=["#2a78d6"]).update_layout(showlegend=False),
+                               color_discrete_sequence=["#f06292"]).update_layout(showlegend=False),
                         width="stretch")
     with g2:
         odds = pd.Series(meta["odds"]).sort_values()
         fig = px.bar(odds, orientation="h", title="Odds ratio (Logistic Regression)",
-                     labels={"value": "Odds ratio", "index": ""}, color_discrete_sequence=["#1baf7a"])
+                     labels={"value": "Odds ratio", "index": ""}, color_discrete_sequence=[TEAL])
         fig.add_vline(x=1, line_dash="dash", line_color="gray")
         fig.update_layout(showlegend=False)
         st.plotly_chart(fig, width="stretch")
