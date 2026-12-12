@@ -1,0 +1,343 @@
+{
+ "best_name": "SVM (RBF)",
+ "params": {
+  "Logistic Regression": {
+   "clf__C": 0.1,
+   "select__k": 12
+  },
+  "Random Forest": {
+   "clf__max_depth": 5,
+   "clf__min_samples_leaf": 3,
+   "select__k": "all"
+  },
+  "Gradient Boosting": {
+   "clf__learning_rate": 0.03,
+   "clf__max_depth": 2,
+   "clf__n_estimators": 200,
+   "select__k": "all"
+  },
+  "SVM (RBF)": {
+   "clf__estimator__C": 1,
+   "clf__estimator__gamma": 0.01,
+   "select__k": 12
+  }
+ },
+ "test": [
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.8524590163934426,
+   "precision": 0.88,
+   "recall": 0.7857142857142857,
+   "specificity": 0.9090909090909091,
+   "f1": 0.8301886792452831,
+   "roc_auc": 0.9188311688311688,
+   "auc_lo": 0.8419899455383327,
+   "auc_hi": 0.9761904761904762,
+   "brier": 0.12000278359714747,
+   "tn": 30,
+   "fp": 3,
+   "fn": 6,
+   "tp": 22
+  },
+  {
+   "model": "Random Forest",
+   "accuracy": 0.7868852459016393,
+   "precision": 0.8,
+   "recall": 0.7142857142857143,
+   "specificity": 0.8484848484848485,
+   "f1": 0.7547169811320755,
+   "roc_auc": 0.8874458874458874,
+   "auc_lo": 0.795696561503013,
+   "auc_hi": 0.9588116784055,
+   "brier": 0.13852307658370402,
+   "tn": 28,
+   "fp": 5,
+   "fn": 8,
+   "tp": 20
+  },
+  {
+   "model": "Gradient Boosting",
+   "accuracy": 0.8032786885245902,
+   "precision": 0.8333333333333334,
+   "recall": 0.7142857142857143,
+   "specificity": 0.8787878787878788,
+   "f1": 0.7692307692307693,
+   "roc_auc": 0.9188311688311688,
+   "auc_lo": 0.8387781994518237,
+   "auc_hi": 0.9763440860215054,
+   "brier": 0.12308689876443592,
+   "tn": 29,
+   "fp": 4,
+   "fn": 8,
+   "tp": 20
+  },
+  {
+   "model": "SVM (RBF)",
+   "accuracy": 0.8360655737704918,
+   "precision": 0.8461538461538461,
+   "recall": 0.7857142857142857,
+   "specificity": 0.8787878787878788,
+   "f1": 0.8148148148148148,
+   "roc_auc": 0.9123376623376623,
+   "auc_lo": 0.8351121886973181,
+   "auc_hi": 0.9738562091503268,
+   "brier": 0.12011863297909031,
+   "tn": 29,
+   "fp": 4,
+   "fn": 6,
+   "tp": 22
+  }
+ ],
+ "cv": [
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.8630952380952381,
+   "precision": 0.8909625668449198,
+   "recall": 0.8090909090909092,
+   "f1": 0.8433063390510199,
+   "roc_auc": 0.9175472675472676,
+   "auc_sd": 0.037388295450352854
+  },
+  {
+   "model": "Random Forest",
+   "accuracy": 0.8381802721088436,
+   "precision": 0.8348164906988437,
+   "recall": 0.8272727272727274,
+   "f1": 0.8239576365663324,
+   "roc_auc": 0.916912716912717,
+   "auc_sd": 0.03244316580964258
+  },
+  {
+   "model": "Gradient Boosting",
+   "accuracy": 0.8049319727891158,
+   "precision": 0.7942562067562067,
+   "recall": 0.790909090909091,
+   "f1": 0.785501128235872,
+   "roc_auc": 0.8956293706293706,
+   "auc_sd": 0.035809726954757815
+  },
+  {
+   "model": "SVM (RBF)",
+   "accuracy": 0.8549319727891156,
+   "precision": 0.8637621832358674,
+   "recall": 0.8272727272727272,
+   "f1": 0.8392957444010314,
+   "roc_auc": 0.9175731675731675,
+   "auc_sd": 0.03606840154807085
+  }
+ ],
+ "nested": [
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.8474681238615663,
+   "precision": 0.8696120250245887,
+   "recall": 0.7866843033509701,
+   "f1": 0.8224143872709017,
+   "roc_auc": 0.9130633384105608,
+   "accuracy_sd": 0.049825805300924356,
+   "precision_sd": 0.06314613705609017,
+   "recall_sd": 0.0969141018035082,
+   "f1_sd": 0.06541658271131724,
+   "roc_auc_sd": 0.04048157560094154
+  },
+  {
+   "model": "Random Forest",
+   "accuracy": 0.8408196721311476,
+   "precision": 0.8624072846101831,
+   "recall": 0.7771604938271605,
+   "f1": 0.8149147216831089,
+   "roc_auc": 0.9142202447758004,
+   "accuracy_sd": 0.056009800512867365,
+   "precision_sd": 0.06873481990705688,
+   "recall_sd": 0.09203138905228783,
+   "f1_sd": 0.06961225944707063,
+   "roc_auc_sd": 0.033522690428899396
+  },
+  {
+   "model": "Gradient Boosting",
+   "accuracy": 0.8275591985428054,
+   "precision": 0.8376036140489237,
+   "recall": 0.776984126984127,
+   "f1": 0.8020486982616243,
+   "roc_auc": 0.9021848778793224,
+   "accuracy_sd": 0.055786423462319004,
+   "precision_sd": 0.07153818869151665,
+   "recall_sd": 0.10338557546461889,
+   "f1_sd": 0.07039333217394392,
+   "roc_auc_sd": 0.039008534336994936
+  },
+  {
+   "model": "SVM (RBF)",
+   "accuracy": 0.8496721311475409,
+   "precision": 0.8652122935831082,
+   "recall": 0.7965608465608466,
+   "f1": 0.8267262745354859,
+   "roc_auc": 0.9158649991983324,
+   "accuracy_sd": 0.047396951173266054,
+   "precision_sd": 0.05663952097630306,
+   "recall_sd": 0.08970581812519872,
+   "f1_sd": 0.060874712440904956,
+   "roc_auc_sd": 0.03563886980084084
+  }
+ ],
+ "threshold": [
+  {
+   "threshold": 0.2,
+   "oof_sensitivity": 0.9272727272727272,
+   "oof_specificity": 0.6335877862595419,
+   "test_sensitivity": 0.9285714285714286,
+   "test_specificity": 0.6363636363636364
+  },
+  {
+   "threshold": 0.3,
+   "oof_sensitivity": 0.8818181818181818,
+   "oof_specificity": 0.7557251908396947,
+   "test_sensitivity": 0.8214285714285714,
+   "test_specificity": 0.7575757575757576
+  },
+  {
+   "threshold": 0.4,
+   "oof_sensitivity": 0.8454545454545455,
+   "oof_specificity": 0.8396946564885496,
+   "test_sensitivity": 0.7857142857142857,
+   "test_specificity": 0.8484848484848485
+  },
+  {
+   "threshold": 0.5,
+   "oof_sensitivity": 0.8272727272727273,
+   "oof_specificity": 0.8778625954198473,
+   "test_sensitivity": 0.7857142857142857,
+   "test_specificity": 0.8787878787878788
+  },
+  {
+   "threshold": 0.6,
+   "oof_sensitivity": 0.7636363636363637,
+   "oof_specificity": 0.9389312977099237,
+   "test_sensitivity": 0.7142857142857143,
+   "test_specificity": 0.9696969696969697
+  },
+  {
+   "threshold": 0.7,
+   "oof_sensitivity": 0.7272727272727273,
+   "oof_specificity": 0.9541984732824428,
+   "test_sensitivity": 0.6428571428571429,
+   "test_specificity": 0.9696969696969697
+  }
+ ],
+ "odds": {
+  "Number of major vessels": 1.93196264483433,
+  "Chest pain type: Asymptomatic": 1.8584244742969107,
+  "Thallium test result: Reversible defect": 1.735238808838618,
+  "Sex: Male": 1.625006242443204,
+  "Exercise-induced angina: Yes": 1.5986067784145903,
+  "ST depression": 1.449468544037513,
+  "ST slope: Flat": 1.393641406985427,
+  "Serum cholesterol": 1.1038775119970083,
+  "Chest pain type: Atypical angina": 0.9577475943293337,
+  "Maximum heart rate": 0.7426197557268422,
+  "ST slope: Upsloping": 0.7352784947268132,
+  "Thallium test result: Normal": 0.5668773501534122
+ },
+ "perm": {
+  "num_major_vessels": 0.08882034632034631,
+  "chest_pain": 0.02890692640692641,
+  "thalassemia": 0.02726190476190476,
+  "st_depression": 0.023279220779220774,
+  "max_hr": 0.018906926406926417,
+  "exercise_angina": 0.011406926406926405,
+  "sex": 0.008971861471861462,
+  "slope": 0.0039935064935065,
+  "age": 0.0,
+  "fasting_bs": 0.0,
+  "resting_bp": 0.0,
+  "rest_ecg": 0.0,
+  "cholesterol": -3.2467532467541636e-05
+ },
+ "outlier": {
+  "age": 0,
+  "resting_bp": 9,
+  "cholesterol": 5,
+  "max_hr": 1,
+  "st_depression": 5
+ },
+ "pvalues": {
+  "age": 4.626181361722365e-05,
+  "resting_bp": 0.03222615575138192,
+  "cholesterol": 0.04242517740485375,
+  "max_hr": 1.3977197245773809e-13,
+  "st_depression": 3.346992658271788e-13,
+  "num_major_vessels": 1.9750726651651398e-17,
+  "sex": 1.5508552054949547e-06,
+  "chest_pain": 1.8926838351935918e-17,
+  "fasting_bs": 0.7611374700928197,
+  "rest_ecg": 0.007713053269318978,
+  "exercise_angina": 9.556466486179139e-14,
+  "slope": 6.5777827609179e-11,
+  "thalassemia": 4.251403205561942e-19
+ },
+ "n_train": 241,
+ "n_test": 61,
+ "test_index": [
+  121,
+  150,
+  50,
+  58,
+  37,
+  136,
+  102,
+  129,
+  238,
+  107,
+  260,
+  14,
+  163,
+  247,
+  191,
+  297,
+  233,
+  106,
+  279,
+  300,
+  20,
+  149,
+  286,
+  99,
+  240,
+  154,
+  130,
+  207,
+  1,
+  284,
+  63,
+  252,
+  164,
+  158,
+  57,
+  166,
+  116,
+  193,
+  92,
+  290,
+  52,
+  225,
+  289,
+  172,
+  87,
+  48,
+  235,
+  88,
+  255,
+  103,
+  74,
+  285,
+  71,
+  21,
+  190,
+  266,
+  291,
+  271,
+  54,
+  161,
+  268
+ ]
+}
