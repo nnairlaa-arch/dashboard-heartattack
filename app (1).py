@@ -68,7 +68,7 @@ def pct(x):
 if page == "Beranda":
     st.title("Prediksi Penyakit Jantung dengan Data Mining")
     st.write("Aplikasi ini memprediksi kemungkinan seseorang memiliki penyakit jantung dari parameter "
-             "klinis. Data: Heart Attack Analysis & Prediction (turunan UCI Cleveland Heart Disease).")
+             "klinis. Data: Heart Attack Analysis & Prediction.")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Jumlah pasien (bersih)", len(df))
     c2.metric("Jumlah fitur", len(FEATURES))
