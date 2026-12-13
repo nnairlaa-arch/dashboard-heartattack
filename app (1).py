@@ -77,7 +77,7 @@ if page == "Beranda":
 
     st.subheader("Alur analisis")
     st.markdown(
-        "1. Audit data dan koreksi label"
+        "1. Audit data dan koreksi label\n"
         "2. Pembersihan: hapus duplikat, nilai tidak valid (`caa = 4`, `thall = 0`) menjadi NaN\n"
         "3. Imputasi, scaling, one-hot, dan seleksi fitur **di dalam pipeline** (tanpa kebocoran data)\n"
         "4. Empat model, GridSearchCV 5-fold, evaluasi data uji + nested cross-validation\n"
