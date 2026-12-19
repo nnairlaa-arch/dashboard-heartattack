@@ -68,7 +68,7 @@ def pct(x):
 if page == "Beranda":
     st.title("Prediksi Penyakit Jantung dengan Data Mining")
     st.write("Aplikasi ini memprediksi kemungkinan seseorang memiliki penyakit jantung dari parameter "
-             "klinis. Data: Heart Attack Analysis & Prediction.")
+             "klinis. Data: Heart Attack Analysis & Prediction (turunan UCI Cleveland Heart Disease).")
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Jumlah pasien (bersih)", len(df))
     c2.metric("Jumlah fitur", len(FEATURES))
@@ -77,11 +77,12 @@ if page == "Beranda":
 
     st.subheader("Alur analisis")
     st.markdown(
-        "1. Audit data dan koreksi label\n"
-        "2. Pembersihan: hapus duplikat, nilai tidak valid (`caa = 4`, `thall = 0`) menjadi NaN\n"
-        "3. Imputasi, scaling, one-hot, dan seleksi fitur **di dalam pipeline** (tanpa kebocoran data)\n"
-        "4. Empat model, GridSearchCV 5-fold, evaluasi data uji + nested cross-validation\n"
-        "5. Interpretasi (permutation importance, odds ratio) dan analisis ambang keputusan")
+        "1. Audit data dan koreksi label (kolom `output` pada file Kaggle bernilai **terbalik**: 1 = tidak sakit)\n"
+        "2. Pembersihan: hapus duplikat, nilai tidak valid (`caa = 4`, `thall = 0`) menjadi NaN; imputasi dan scaling di dalam pipeline (tanpa kebocoran data)\n"
+        "3. Seleksi fitur **Mutual Information** pada variabel asli; jumlah variabel dipilih lewat cross-validation\n"
+        "4. Empat model (Random Forest, KNN, Naive Bayes, SVM) memakai variabel terpilih yang sama, GridSearchCV 5-fold, "
+        "evaluasi data uji + nested cross-validation\n"
+        "5. Interpretasi (permutation importance) dan analisis ambang keputusan")
     st.warning("Aplikasi ini untuk keperluan akademik dan **bukan pengganti diagnosis dokter**.")
 
 
@@ -259,14 +260,23 @@ elif page == "Interpretasi Model":
                                color_discrete_sequence=["#f06292"]).update_layout(showlegend=False),
                         width="stretch")
     with g2:
-        odds = pd.Series(meta["odds"]).sort_values()
-        fig = px.bar(odds, orientation="h", title="Odds ratio (Logistic Regression)",
-                     labels={"value": "Odds ratio", "index": ""}, color_discrete_sequence=[TEAL])
-        fig.add_vline(x=1, line_dash="dash", line_color="gray")
-        fig.update_layout(showlegend=False)
+        mi = pd.Series(meta["mi"]).sort_values()
+        mdf = pd.DataFrame({"variabel": [LABELS[c] for c in mi.index], "MI": mi.values,
+                            "status": ["Terpilih" if c in meta["selected"] else "Tidak dipakai" for c in mi.index]})
+        fig = px.bar(mdf, x="MI", y="variabel", color="status", orientation="h",
+                     title=f"Mutual information (terpilih: top-{meta['k_star']} variabel)",
+                     color_discrete_map={"Terpilih": PINK, "Tidak dipakai": "#d9c2cb"},
+                     labels={"MI": "Mutual information", "variabel": ""})
         st.plotly_chart(fig, width="stretch")
-        st.caption("OR > 1: meningkatkan peluang penyakit jantung; OR < 1: menurunkan. "
-                   "Fitur numerik per 1 standar deviasi.")
+        st.caption("Variabel berwarna pink dipakai oleh keempat model.")
+
+    kc = pd.DataFrame(meta["k_curve"])
+    lk = kc.melt(id_vars="k", var_name="model", value_name="CV AUC")
+    st.subheader("Pemilihan jumlah variabel")
+    fig3 = px.line(lk, x="k", y="CV AUC", color="model", markers=True)
+    fig3.add_vline(x=meta["k_star"], line_dash="dash", line_color="gray")
+    st.plotly_chart(fig3, width="stretch")
+    st.caption("CV AUC pada data latih menurut jumlah variabel teratas MI. Garis putus-putus = jumlah yang dipakai.")
 
     st.subheader("Uji hubungan fitur dengan target (p-value)")
     pv = pd.Series(meta["pvalues"]).rename(index=LABELS).sort_values().to_frame("p-value")
